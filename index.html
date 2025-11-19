@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kruk Browser Mobile UI</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="style.css">
+    
+    <script>
+        // Konfiguracja Tailwind
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'ui-dark-primary': '#1f2937', 
+                        'ui-dark-secondary': '#374151', 
+                        'ui-dark-text': '#f3f4f6', 
+                        'ui-light-primary': '#ffffff', 
+                        'ui-light-secondary': '#f3f4f6', 
+                        'ui-bezkres': '#1a237e', 
+                        'ui-accent': '#3b82f6', 
+                    },
+                    boxShadow: {
+                        'custom': '0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.06), 0 0 10px rgba(0, 0, 0, 0.05)',
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-gray-100 transition-colors duration-300 min-h-screen">
+
+    <div id="titlebar" class="bg-ui-light-secondary h-8 flex items-center px-4 border-b border-gray-200 text-gray-800">
+        <div id="tabs-container" class="flex flex-grow overflow-hidden h-full justify-center items-center">
+            <div class="tab-item active h-full text-center font-bold text-sm">Kruk Browser (Wersja Web)</div>
+        </div>
+    </div>
+
+    <div id="navbar" class="bg-ui-light-primary h-16 flex items-center px-4 shadow-custom z-10 relative">
+        
+        <div id="nav-controls" class="flex space-x-2">
+            <button id="nav-back" class="nav-btn p-2 rounded-lg bg-gray-100 hover:bg-gray-200 transition-colors text-gray-700">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18" /></svg>
+            </button>
+            <button id="nav-reload" class="nav-btn p-2 rounded-lg bg-gray-100 hover:bg-gray-200 transition-colors text-gray-700">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m15.356 2H20M4 12v-.582m15.356 2A8.001 8.001 0 0120 12m-7 7a7 7 0 01-7-7h14a7 7 0 01-7 7z" /></svg>
+            </button>
+        </div>
+        
+        <input type="text" id="navbar-input" placeholder="Wpisz adres lub wyszukaj..." 
+               class="flex-grow h-10 mx-4 px-4 border border-gray-300 rounded-full text-gray-800 focus:ring-2 focus:ring-ui-accent focus:border-ui-accent outline-none transition duration-200 shadow-inner bg-gray-50">
+        
+        <button id="settings-button" class="nav-btn p-2 rounded-lg bg-gray-100 hover:bg-gray-200 transition-colors relative text-gray-700">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 5v.01M12 12v.01M12 19v.01M12 6a1 1 0 100-2 1 1 0 000 2zm0 7a1 1 0 100-2 1 1 0 000 2zm0 7a1 1 0 100-2 1 1 0 000 2z" /></svg>
+        </button>
+        
+        <div id="settings-menu" class="absolute top-full right-4 mt-2 bg-ui-light-primary border border-gray-200 rounded-xl shadow-2xl w-60 z-20 hidden transition-opacity duration-200 p-2">
+            <h4 class="text-xs font-bold text-ui-accent mb-2 px-3 pt-1 uppercase tracking-wider">Motyw</h4>
+            <a href="#" class="theme-option block px-3 py-2 text-sm text-gray-700 hover:bg-gray-100 rounded-lg transition-colors" data-theme="default">Jasny (Default)</a>
+            <a href="#" class="theme-option block px-3 py-2 text-sm text-gray-700 hover:bg-gray-100 rounded-lg transition-colors" data-theme="dark">Ciemny</a>
+            <a href="#" class="theme-option block px-3 py-2 text-sm text-gray-700 hover:bg-gray-100 rounded-lg transition-colors" data-theme="bezkres">Bezkres</a>
+            
+            <hr class="my-2 border-gray-200">
+            
+            <h4 class="text-xs font-bold text-ui-accent mb-2 px-3 pt-1 uppercase tracking-wider">Info</h4>
+            <a href="https://github.com/krukk8305-create" target="_blank" class="block px-3 py-2 text-sm text-gray-700 hover:bg-gray-100 rounded-lg transition-colors">Kod na GitHub</a>
+        </div>
+    </div>
+    
+    <script src="./renderer.js"></script>
+    <iframe id="web-view" src="https://google.com" style="position:fixed; top:100px; left:0; right:0; bottom:0; width:100%; height:calc(100% - 100px); border:none;"></iframe>
+</body>
+</html>
